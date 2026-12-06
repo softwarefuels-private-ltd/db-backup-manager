@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'azure_storage' => [
+        'account_name' => env('AZURE_STORAGE_NAME', env('AZURE_STORAGE_ACCOUNT_NAME')),
+        'account_key' => env('AZURE_STORAGE_KEY', env('AZURE_STORAGE_ACCOUNT_KEY')),
+        'default_container' => env('AZURE_STORAGE_CONTAINER'),
+        'endpoint' => env('AZURE_STORAGE_ENDPOINT'),
+        'api_version' => env('AZURE_STORAGE_API_VERSION', '2022-11-02'),
+        'simulate' => (bool) env('AZURE_STORAGE_SIMULATE', false),
+    ],
+
 ];

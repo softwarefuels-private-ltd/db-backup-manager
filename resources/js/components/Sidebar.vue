@@ -40,6 +40,27 @@
         <component :is="item.icon" class="w-4 h-4 shrink-0" />
         <span>{{ item.label }}</span>
       </RouterLink>
+
+      <!-- Admin Features Section -->
+      <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
+        <p class="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          Admin Features
+        </p>
+        <RouterLink
+          v-for="item in adminNavItems"
+          :key="item.to"
+          :to="item.to"
+          :class="[
+            'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+            $route.path.startsWith(item.to)
+              ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 font-semibold'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60',
+          ]"
+        >
+          <component :is="item.icon" class="w-4 h-4 shrink-0" />
+          <span>{{ item.label }}</span>
+        </RouterLink>
+      </div>
     </nav>
 
     <!-- User Profile Footer -->
@@ -80,6 +101,7 @@ import {
   CalendarClock,
   History,
   Cpu,
+  ShieldCheck,
   LogOut,
   Sun,
   Moon,
@@ -96,6 +118,10 @@ const navItems = [
   { label: 'Backup Schedules', to: '/schedules', icon: CalendarClock },
   { label: 'Activity & Logs', to: '/runs', icon: History },
   { label: 'System Drivers', to: '/system', icon: Cpu },
+]
+
+const adminNavItems = [
+  { label: 'Azure Storage Admin', to: '/admin/azure-storage', icon: ShieldCheck },
 ]
 
 const userInitials = computed(() => {

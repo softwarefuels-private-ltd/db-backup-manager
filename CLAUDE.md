@@ -1,3 +1,8 @@
+## Environment File Access Restriction
+
+- **NEVER** read, edit, write, inspect, or access the `.env` file (or secret `.env.*` files such as `.env.production` or `.env.backup`) in this project via file tools, shell commands, or any other means.
+- Use `.env.example` or `config/*.php` when you need to inspect configuration keys, or ask the user directly.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

@@ -7,6 +7,8 @@ import DestinationsView from '@/views/DestinationsView.vue'
 import SchedulesView from '@/views/SchedulesView.vue'
 import RunsView from '@/views/RunsView.vue'
 import SystemStatusView from '@/views/SystemStatusView.vue'
+import AzureStorageAdminView from '@/views/AzureStorageAdminView.vue'
+import AzureContainerBrowserView from '@/views/AzureContainerBrowserView.vue'
 import LoginView from '@/views/LoginView.vue'
 import RegisterView from '@/views/RegisterView.vue'
 
@@ -21,6 +23,18 @@ const routes = [
     path: '/system',
     name: 'system-status',
     component: SystemStatusView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/admin/azure-storage',
+    name: 'admin-azure-storage',
+    component: AzureStorageAdminView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/admin/azure-storage/containers/:id',
+    name: 'admin-azure-container-browser',
+    component: AzureContainerBrowserView,
     meta: { requiresAuth: true },
   },
   {

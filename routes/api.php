@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\AzureStorageAdminController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BackupRunController;
 use App\Http\Controllers\Api\BackupScheduleController;
@@ -44,4 +45,33 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('runs/{run}', [BackupRunController::class, 'show']);
     Route::get('runs/{run}/download', [BackupRunController::class, 'download']);
     Route::delete('runs/{run}', [BackupRunController::class, 'destroy']);
+
+    // Admin features: standalone Azure Storage container & access management
+    Route::prefix('admin/azure-storage')->group(function () {
+        Route::get('/overview', [AzureStorageAdminController::class, 'overview']);
+        Route::post('/test-connection', [AzureStorageAdminController::class, 'testConnection']);
+        Route::post('/mode', [AzureStorageAdminController::class, 'updateMode']);
+
+        Route::get('/containers', [AzureStorageAdminController::class, 'indexContainers']);
+        Route::post('/containers', [AzureStorageAdminController::class, 'storeContainer']);
+        Route::get('/containers/{container}', [AzureStorageAdminController::class, 'showContainer']);
+        Route::patch('/containers/{container}/access', [AzureStorageAdminController::class, 'updateContainerAccess']);
+        Route::post('/containers/{container}/refresh-stats', [AzureStorageAdminController::class, 'refreshContainerStats']);
+        Route::get('/containers/{container}/browse', [AzureStorageAdminController::class, 'browseContainer']);
+        Route::post('/containers/{container}/blobs/upload', [AzureStorageAdminController::class, 'uploadContainerBlob']);
+        Route::post('/containers/{container}/blobs/folder', [AzureStorageAdminController::class, 'createContainerFolder']);
+        Route::get('/containers/{container}/blobs/properties', [AzureStorageAdminController::class, 'showBlobProperties']);
+        Route::get('/containers/{container}/blobs/download', [AzureStorageAdminController::class, 'downloadContainerBlob']);
+        Route::post('/containers/{container}/blobs/sas', [AzureStorageAdminController::class, 'issueBlobSasLink']);
+        Route::delete('/containers/{container}/blobs', [AzureStorageAdminController::class, 'deleteContainerBlob']);
+        Route::get('/containers/{container}/blobs', [AzureStorageAdminController::class, 'listContainerBlobs']);
+        Route::delete('/containers/{container}', [AzureStorageAdminController::class, 'destroyContainer']);
+
+        Route::get('/credentials', [AzureStorageAdminController::class, 'indexCredentials']);
+        Route::post('/credentials', [AzureStorageAdminController::class, 'storeCredential']);
+        Route::get('/credentials/{credential}/secret', [AzureStorageAdminController::class, 'revealCredentialSecret']);
+        Route::post('/credentials/{credential}/verify', [AzureStorageAdminController::class, 'verifyCredential']);
+        Route::post('/credentials/{credential}/revoke', [AzureStorageAdminController::class, 'revokeCredential']);
+        Route::delete('/credentials/{credential}', [AzureStorageAdminController::class, 'destroyCredential']);
+    });
 });
